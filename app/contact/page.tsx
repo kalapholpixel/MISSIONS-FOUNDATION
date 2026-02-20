@@ -68,10 +68,15 @@ export default function Contact() {
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-secondary text-white pt-32 pb-16">
-        <div className="section-container text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">{content.contact.hero.title}</h1>
-          <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+      <section
+        className="hero-section text-white pt-32 pb-16"
+        style={{
+          backgroundImage: 'url("https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80")',
+        }}
+      >
+        <div className="section-container text-left">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4">{content.contact.hero.title}</h1>
+          <p className="text-lg md:text-xl max-w-2xl">
             {content.contact.hero.subtitle}
           </p>
         </div>
@@ -80,65 +85,12 @@ export default function Contact() {
       {/* Contact Content */}
       <section className="section">
         <div className="section-container">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-xl font-bold text-dark mb-3">📞 Phone</h3>
-                <a href={`tel:${content.contact.info.phone}`} className="text-primary hover:underline text-lg">
-                  {content.contact.info.phone}
-                </a>
-              </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-dark mb-12">{content.contact.form.title}</h2>
 
-              <div>
-                <h3 className="text-xl font-bold text-dark mb-3">📧 Email</h3>
-                <a href={`mailto:${content.contact.info.email}`} className="text-primary hover:underline text-lg">
-                  {content.contact.info.email}
-                </a>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-dark mb-3">💬 WhatsApp</h3>
-                <a
-                  href={`https://wa.me/${content.contact.info.phoneForWhatsApp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline text-lg"
-                >
-                  {content.contact.info.whatsapp}
-                </a>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-dark mb-3">💭 SMS</h3>
-                <a
-                  href={`sms:${content.contact.info.phoneForSms}`}
-                  className="text-primary hover:underline text-lg"
-                >
-                  {content.contact.info.sms}
-                </a>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-dark mb-3">📍 Address</h3>
-                <p className="text-gray-600 text-lg whitespace-pre-line">
-                  {content.contact.info.address}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-dark mb-3">🕐 Hours</h3>
-                <p className="text-gray-600 whitespace-pre-line">
-                  {content.contact.info.hours}
-                </p>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
             {/* Contact Form */}
-            <div className="lg:col-span-2">
-              <div className="bg-light rounded-lg p-8">
-                <h2 className="text-2xl font-bold text-dark mb-6">{content.contact.form.title}</h2>
-
+            <div>
+              <div className="bg-light rounded-lg p-6 md:p-8">
                 {submitted && (
                   <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
                     {content.contact.form.successMessage}
@@ -154,7 +106,7 @@ export default function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-dark mb-2">
-                      Full Name *
+                      Name
                     </label>
                     <input
                       type="text"
@@ -163,13 +115,13 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      placeholder="John Doe"
+                      placeholder="Your name"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="email" className="block text-sm font-semibold text-dark mb-2">
-                      Email Address *
+                      Email
                     </label>
                     <input
                       type="email"
@@ -178,13 +130,13 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      placeholder="john@example.com"
+                      placeholder="your@email.com"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-semibold text-dark mb-2">
-                      Subject *
+                      Subject
                     </label>
                     <input
                       type="text"
@@ -193,13 +145,13 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      placeholder="How can we help?"
+                      placeholder="Subject"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-semibold text-dark mb-2">
-                      Message *
+                      Message
                     </label>
                     <textarea
                       id="message"
@@ -207,7 +159,7 @@ export default function Contact() {
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      placeholder="Tell us more..."
+                      placeholder="Your message"
                       rows={6}
                     />
                   </div>
@@ -222,27 +174,80 @@ export default function Contact() {
                 </form>
               </div>
             </div>
+
+            {/* Contact Info */}
+            <div>
+              <div className="bg-light rounded-lg p-6 md:p-8 sticky top-24">
+                <h3 className="text-2xl font-bold text-dark mb-8">Contact Info</h3>
+
+                <div className="space-y-6">
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl flex-shrink-0">📧</span>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-1">Email</p>
+                      <a href={`mailto:${content.contact.info.email}`} className="text-primary font-semibold hover:underline">
+                        {content.contact.info.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl flex-shrink-0">📞</span>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-1">Phone</p>
+                      <a href={`tel:${content.contact.info.phone}`} className="text-primary font-semibold hover:underline">
+                        {content.contact.info.phone}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <span className="text-2xl flex-shrink-0">📍</span>
+                    <div>
+                      <p className="text-sm text-gray-600 mb-1">Address</p>
+                      <p className="text-dark font-semibold whitespace-pre-line text-sm">
+                        {content.contact.info.address}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <a
+                  href={`https://wa.me/${content.contact.info.phoneForWhatsApp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary w-full mt-8"
+                >
+                  💬 Chat with us on WhatsApp
+                </a>
+
+                {/* Social Links */}
+                <div className="mt-8 pt-8 border-t border-gray-300">
+                  <h4 className="font-bold text-dark mb-4">Follow Us</h4>
+                  <div className="flex gap-4">
+                    {[
+                      { icon: '👍', name: 'Facebook' },
+                      { icon: '🐦', name: 'Twitter' },
+                      { icon: '🔗', name: 'LinkedIn' },
+                      { icon: '📷', name: 'Instagram' },
+                    ].map((social) => (
+                      <a
+                        key={social.name}
+                        href="#"
+                        className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors text-lg"
+                        title={social.name}
+                      >
+                        {social.icon}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section (Optional) */}
-      <section className="section bg-light">
-        <div className="section-container">
-          <h2 className="text-2xl font-bold text-dark mb-8 text-center">{content.contact.map.title}</h2>
-          <div className="w-full h-96 bg-gray-300 rounded-lg overflow-hidden">
-            <iframe
-              src={content.contact.map.embedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-        </div>
-      </section>
     </>
   );
 }

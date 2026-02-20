@@ -148,9 +148,9 @@ export const defaultContent: SiteContent = {
     logo: 'M',
     links: [
       { label: 'Home', href: '/' },
-      { label: 'About', href: '/about' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Our Team', href: '/team' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Donate', href: '/donate' },
     ],
   },
 
@@ -398,8 +398,8 @@ export const defaultContent: SiteContent = {
     },
     quickLinks: [
       { label: 'Home', href: '/' },
-      { label: 'About', href: '/about' },
-      { label: 'Services', href: '/#services' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Our Team', href: '/team' },
       { label: 'Contact', href: '/contact' },
     ],
     contactInfo: 'info@mountainsfoundation.org\n+1 (234) 567-890',

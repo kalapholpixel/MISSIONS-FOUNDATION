@@ -87,3 +87,32 @@ input, textarea, select {
 .section-container {
   @apply max-w-6xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8;
 }
+
+/* Hero with background image */
+.hero-section {
+  @apply relative bg-cover bg-center bg-no-repeat;
+  min-height: 400px;
+}
+
+.hero-section::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-blue-900/90 to-blue-700/80;
+}
+
+.hero-section > * {
+  @apply relative z-10;
+}
+
+/* Two-column layout */
+.two-column-layout {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12;
+}
+
+.two-column-layout > :first-child {
+  @apply lg:col-span-2;
+}
+
+/* Contact info card */
+.contact-card {
+  @apply bg-light rounded-lg p-6 md:p-8 sticky top-24;
+}

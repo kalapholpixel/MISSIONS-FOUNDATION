@@ -11,6 +11,7 @@ module.exports = {
         secondary: '#10b981',
         dark: '#1f2937',
         light: '#f9fafb',
+        accent: '#f97316',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
