@@ -92,7 +92,7 @@ export default function AdminDashboard() {
   };
 
   const getValue = (): any => {
-    let target = content;
+    let target: any = content;
     for (const key of editPath) {
       target = target[key];
     }
