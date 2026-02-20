@@ -49,8 +49,6 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  const { stats, services, testimonials } = content.home;
-
   return (
     <>
       {/* Hero Section */}
