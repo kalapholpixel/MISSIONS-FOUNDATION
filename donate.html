@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | Missions Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .donation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .donation-header {
+            background: var(--primary-blue);
+            color: var(--bg-white);
+            padding: 40px;
+            text-align: center;
+        }
+        .donation-body {
+            padding: 40px;
+        }
+        .preset-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .amount-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .amount-btn:hover, .amount-btn.selected {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+        }
+        .custom-amount {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .custom-amount span {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        .custom-amount input {
+            padding-left: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-hands-holding-child"></i> Missions <span>Foundation</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="mobile-only" style="width: 100%; text-align: center; margin-top: 10px;"><a href="donate.html" class="btn btn-primary" style="display: inline-block; width: 80%; color: white;">Donate Now</a></li>
+                <li class="mobile-only" style="width: 100%; text-align: center;"><a href="request-support.php" class="btn btn-outline" style="display: inline-block; width: 80%;">Request Support</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="donate.html" class="btn btn-primary active">Donate Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Donation Section -->
+    <section class="section-padding" style="background-color: var(--bg-light); padding-top: 120px; min-height: 100vh;">
+        <div class="container fade-in-up">
+            
+            <div class="donation-container">
+                <div class="donation-header">
+                    <h2>Make a Donation</h2>
+                    <p style="opacity: 0.9; margin-top: 10px;">Your contribution brings hope and tangible change to those who need it most.</p>
+                </div>
+                
+                <div class="donation-body">
+                    <form id="donationForm">
+                        <h4 style="margin-bottom: 15px;">Select Amount (GHS)</h4>
+                        <div class="preset-amounts">
+                            <button type="button" class="amount-btn" data-amount="50">50</button>
+                            <button type="button" class="amount-btn selected" data-amount="100">100</button>
+                            <button type="button" class="amount-btn" data-amount="500">500</button>
+                        </div>
+                        
+                        <div class="custom-amount form-group">
+                            <span>₵</span>
+                            <input type="number" id="customAmount" class="form-control" value="100" min="10" required>
+                        </div>
+
+                        <h4 style="margin-bottom: 15px; margin-top: 30px;">Donor Information</h4>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" required placeholder="John Doe">
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" required placeholder="024XXXXXXX">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Donation Message (Optional)</label>
+                            <textarea id="message" class="form-control" style="min-height: 80px;" placeholder="I want to support the youth education fund..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent" style="width: 100%; font-size: 1.1rem; padding: 18px;" id="payBtn">Donate via Paystack</button>
+                    </form>
+                    
+                    <div id="successMsg" style="display: none; text-align: center; padding: 40px 0;">
+                        <i class="fa-solid fa-circle-check" style="font-size: 4rem; color: #28a745; margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--primary-blue);">Thank you for your donation!</h3>
+                        <p style="color: var(--text-light); margin-top: 10px;">Your transaction was successful. You will receive a receipt in your email shortly.</p>
+                        <button onclick="location.reload()" class="btn btn-outline" style="margin-top: 20px;">Make Another Donation</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Paystack Inline JS -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const amountBtns = document.querySelectorAll('.amount-btn');
+            const customAmount = document.getElementById('customAmount');
+            const donationForm = document.getElementById('donationForm');
+            
+            // Amount Selection Logic
+            amountBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    amountBtns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    customAmount.value = btn.getAttribute('data-amount');
+                });
+            });
+
+            customAmount.addEventListener('input', () => {
+                amountBtns.forEach(b => b.classList.remove('selected'));
+            });
+
+            // Form Submit Logic
+            donationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const amount = customAmount.value;
+                const email = document.getElementById('email').value;
+                const name = document.getElementById('fullName').value;
+                const phone = document.getElementById('phone').value;
+                const message = document.getElementById('message').value;
+
+                if(amount < 1) {
+                    alert("Please enter a valid amount.");
+                    return;
+                }
+
+                // Replace with actual Paystack Public Key
+                const publicKey = 'pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+
+                let handler = PaystackPop.setup({
+                    key: publicKey, 
+                    email: email,
+                    amount: amount * 100, // Amount in pesewas
+                    currency: 'GHS',
+                    ref: 'DONATION_' + Math.floor((Math.random() * 1000000000) + 1),
+                    metadata: {
+                        custom_fields: [
+                            {
+                                display_name: "Full Name",
+                                variable_name: "full_name",
+                                value: name
+                            },
+                            {
+                                display_name: "Phone Number",
+                                variable_name: "phone_number",
+                                value: phone
+                            },
+                            {
+                                display_name: "Message",
+                                variable_name: "message",
+                                value: message
+                            }
+                        ]
+                    },
+                    callback: function(response) {
+                        // Payment complete! Reference: response.reference
+                        
+                        // Send data to backend to save in database
+                        fetch('backend/process-donation.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                reference: response.reference,
+                                amount: amount,
+                                name: name,
+                                email: email,
+                                phone: phone,
+                                message: message
+                            })
+                        }).then(res => res.json())
+                        .then(data => {
+                            donationForm.style.display = 'none';
+                            document.getElementById('successMsg').style.display = 'block';
+                        }).catch(err => {
+                            console.error(err);
+                            // Still show success to user since payment went through on Paystack
+                            donationForm.style.display = 'none';
+                            document.getElementById('successMsg').style.display = 'block';
+                        });
+                    },
+                    onClose: function() {
+                        alert('Payment window closed. If you experienced an issue, please try again.');
+                    }
+                });
+                handler.openIframe();
+            });
+        });
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Impact | Missions Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .impact-hero {
+            background: linear-gradient(rgba(10, 66, 117, 0.9), rgba(10, 66, 117, 0.8)), url('assets/images/cause_health_1776905218000.png') center/cover;
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        .story-card {
+            display: flex;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+        .story-img {
+            flex: 1;
+            min-height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+        .story-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .story-card.reverse {
+            flex-direction: row-reverse;
+        }
+        @media (max-width: 768px) {
+            .story-card, .story-card.reverse {
+                flex-direction: column;
+            }
+            .story-img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-hands-holding-child"></i> Missions <span>Foundation</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="impact.html" class="active">Impact</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="mobile-only" style="width: 100%; text-align: center; margin-top: 10px;"><a href="donate.html" class="btn btn-primary" style="display: inline-block; width: 80%; color: white;">Donate Now</a></li>
+                <li class="mobile-only" style="width: 100%; text-align: center;"><a href="request-support.php" class="btn btn-outline" style="display: inline-block; width: 80%;">Request Support</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                <a href="request-support.php" class="btn btn-outline">Request Support</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="impact-hero">
+        <div class="container fade-in-up">
+            <h1 style="color: white; font-size: 3.5rem; margin-bottom: 20px;">The Lives You've Changed</h1>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Every donation to Missions Foundation turns into a story of hope, resilience, and success. See the real impact of your generosity.</p>
+        </div>
+    </div>
+
+    <!-- Impact Stories -->
+    <section class="section-padding" style="background-color: var(--bg-light);">
+        <div class="container">
+            
+            <div class="story-card fade-in-up">
+                <div class="story-img" style="background-image: url('assets/images/about_img_1776905162076.png');"></div>
+                <div class="story-content">
+                    <span style="color: var(--accent-gold); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; display: block;">Business Recovery</span>
+                    <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px;">Saving A Local Bakery</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">Sarah Jenkins lost 80% of her revenue during the economic downturn. Facing eviction from her commercial space, she applied for our Small Business Grant. Within two weeks, Missions Foundation covered her rent arrears and provided funds to transition her business online.</p>
+                    <p style="color: var(--text-dark); font-style: italic; border-left: 3px solid var(--accent-gold); padding-left: 15px;">"The grant didn't just save my business; it saved the jobs of my three employees who depend on this bakery."</p>
+                </div>
+            </div>
+
+            <div class="story-card reverse fade-in-up">
+                <div class="story-img" style="background-image: url('assets/images/cause_health_1776905218000.png');"></div>
+                <div class="story-content">
+                    <span style="color: var(--accent-gold); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; display: block;">Medical Emergency Relief</span>
+                    <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px;">Hope for Baby Kwame</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">When 6-month-old Kwame was diagnosed with a severe respiratory condition, his family could not afford the specialized care he needed. Through our donor network, we fully funded his treatment and hospital stay.</p>
+                    <p style="color: var(--text-dark); font-style: italic; border-left: 3px solid var(--accent-gold); padding-left: 15px;">"I thought I was going to lose my son. Thank you for giving him a second chance at life." - Kwame's Mother</p>
+                </div>
+            </div>
+
+            <div class="story-card fade-in-up">
+                <div class="story-img" style="background-image: url('assets/images/cause_education_1776905175366.png');"></div>
+                <div class="story-content">
+                    <span style="color: var(--accent-gold); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; display: block;">Youth Education</span>
+                    <h3 style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 15px;">Building the Next Generation</h3>
+                    <p style="color: var(--text-light); margin-bottom: 20px;">We recently completed a project outfitting three underprivileged community schools with proper desks, textbooks, and a library system, impacting over 500 students who previously had to sit on the floor during classes.</p>
+                    <a href="donate.html" class="btn btn-accent" style="align-self: flex-start; margin-top: 10px;">Fund The Next Project</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Missions Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

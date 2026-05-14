@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | Missions Foundation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .team-member {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+        .member-img {
+            width: 100%;
+            height: 250px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #adb5bd;
+            object-fit: cover;
+        }
+        .member-info {
+            padding: 25px;
+        }
+        .member-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        .member-info span {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .member-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        .team-category {
+            margin-bottom: 60px;
+        }
+        .team-category h2 {
+            border-bottom: 2px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-hands-holding-child"></i> Missions <span>Foundation</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="team.html" class="active">Team</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="mobile-only" style="width: 100%; text-align: center; margin-top: 10px;"><a href="donate.html" class="btn btn-primary" style="display: inline-block; width: 80%; color: white;">Donate Now</a></li>
+                <li class="mobile-only" style="width: 100%; text-align: center;"><a href="request-support.php" class="btn btn-outline" style="display: inline-block; width: 80%;">Request Support</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="donate.html" class="btn btn-primary">Donate Now</a>
+                <a href="request-support.php" class="btn btn-outline">Request Support</a>
+                <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="background: linear-gradient(rgba(10, 66, 117, 0.8), rgba(10, 66, 117, 0.8)), url('assets/images/cause_education_1776905175366.png') center/cover;">
+        <div class="container fade-in-up">
+            <h1>Our Team</h1>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Meet the passionate individuals who dedicate their time and expertise to driving our mission forward.</p>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <section class="section-padding" style="background-color: var(--bg-light);">
+        <div class="container">
+            
+            <!-- Founders & Executives -->
+            <div class="team-category">
+                <h2 class="fade-in-up">Founders & Executives</h2>
+                <div class="team-grid">
+                    <div class="team-member fade-in-up">
+                        <div class="member-img"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="member-info">
+                            <h3>Dr. Emmanuel Kwarteng</h3>
+                            <span>Founder & CEO</span>
+                            <p>Dr. Kwarteng founded the organization with a vision to eradicate poverty-driven crises in local communities.</p>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in-up" style="transition-delay: 0.2s">
+                        <div class="member-img"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="member-info">
+                            <h3>Aisha Mensah</h3>
+                            <span>Chief Operations Officer</span>
+                            <p>Aisha oversees all field operations and ensures that our resources reach those who need them most efficiently.</p>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in-up" style="transition-delay: 0.4s">
+                        <div class="member-img"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="member-info">
+                            <h3>Robert Addo</h3>
+                            <span>Chief Financial Officer</span>
+                            <p>Robert maintains our commitment to transparency, managing funds and ensuring every donation is utilized impactfully.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Members -->
+            <div class="team-category">
+                <h2 class="fade-in-up">Dedicated Staff</h2>
+                <div class="team-grid">
+                    <div class="team-member fade-in-up">
+                        <div class="member-img"><i class="fa-regular fa-user"></i></div>
+                        <div class="member-info">
+                            <h3>Grace Ofori</h3>
+                            <span>Program Director</span>
+                            <p>Grace designs and implements our core relief programs, working directly with community leaders.</p>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in-up" style="transition-delay: 0.2s">
+                        <div class="member-img"><i class="fa-regular fa-user"></i></div>
+                        <div class="member-info">
+                            <h3>Kwame Asare</h3>
+                            <span>Grants Manager</span>
+                            <p>Kwame evaluates business grant applications and provides mentorship to small business owners.</p>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in-up" style="transition-delay: 0.4s">
+                        <div class="member-img"><i class="fa-regular fa-user"></i></div>
+                        <div class="member-info">
+                            <h3>Linda Yeboah</h3>
+                            <span>Community Outreach</span>
+                            <p>Linda is our voice on the ground, identifying families in distress and connecting them with our services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volunteers -->
+            <div class="team-category" style="margin-bottom: 0;">
+                <h2 class="fade-in-up">Lead Volunteers</h2>
+                <div class="team-grid">
+                    <div class="team-member fade-in-up">
+                        <div class="member-img"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                        <div class="member-info">
+                            <h3>Samuel Tetteh</h3>
+                            <span>Medical Volunteer</span>
+                            <p>Samuel organizes our free health screening camps across underserved communities.</p>
+                        </div>
+                    </div>
+                    <div class="team-member fade-in-up" style="transition-delay: 0.2s">
+                        <div class="member-img"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                        <div class="member-info">
+                            <h3>Abena Pokua</h3>
+                            <span>Education Volunteer</span>
+                            <p>Abena coordinates our school supplies distribution and youth mentoring programs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Missions Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
